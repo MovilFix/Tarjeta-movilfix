@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovilFix - Tarjeta Digital Interactiva</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#FF7A00',
+                            orangeGlow: '#FF9500',
+                            darkBlue: '#0F172A',
+                            accentBlue: '#00C8FF',
+                            cardBg: 'rgba(15, 23, 42, 0.75)',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glow-orange': '0 0 20px rgba(255, 122, 0, 0.4)',
+                        'glow-blue': '0 0 20px rgba(0, 200, 255, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #090D16;
+            color: #E2E8F0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 122, 0, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 200, 255, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.9) 0%, #090D16 100%);
+            background-attachment: fixed;
+        }
+
+        /* Subtle Circuit Pattern Overlay */
+        .circuit-bg {
+            background-image: radial-gradient(rgba(255, 122, 0, 0.15) 1px, transparent 1px), radial-gradient(rgba(0, 200, 255, 0.15) 1px, #090D16 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: rgba(18, 26, 43, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card-interactive {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card-interactive:hover, .glass-card-interactive:active {
+            transform: translateY(-2px);
+            border-color: rgba(255, 122, 0, 0.5);
+            box-shadow: 0 10px 25px -5px rgba(255, 122, 0, 0.25);
+        }
+
+        /* Pulse animation for CTA buttons */
+        @keyframes subtle-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        .pulse-effect {
+            animation: subtle-pulse 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen circuit-bg flex flex-col items-center justify-between p-4 sm:p-6 text-slate-100">
+
+    <!-- Container -->
+    <main class="w-full max-w-md mx-auto flex flex-col items-center space-y-6 pt-4 pb-12">
+
+        <!-- HEADER & BRAND LOGO -->
+        <header class="text-center flex flex-col items-center w-full">
+            <!-- Custom Brand Vector Logo Container -->
+            <div class="relative mb-4 group cursor-default">
+                <div class="absolute -inset-1 bg-gradient-to-r from-brand-orange to-brand-accentBlue rounded-full blur opacity-75 group-hover:opacity-100 transition duration-300"></div>
+                <div class="relative w-28 h-28 bg-slate-900 rounded-full flex items-center justify-center p-2 border-2 border-slate-700/80 shadow-2xl">
+                    <!-- MovilFix Logo SVG -->
+                    <svg class="w-20 h-20" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Orange Outer Circle Accent -->
+                        <path d="M 30,100 A 70,70 0 1,1 170,100" stroke="#FF7A00" stroke-width="8" stroke-linecap="round" stroke-dasharray="10 5"/>
+                        <path d="M 170,100 A 70,70 0 0,1 30,100" stroke="#00C8FF" stroke-width="8" stroke-linecap="round"/>
+                        
+                        <!-- Smartphone Frame (Dark Slate Blue) -->
+                        <rect x="68" y="42" width="64" height="116" rx="10" fill="#1E293B" stroke="#334155" stroke-width="4"/>
+                        <!-- Screen -->
+                        <rect x="74" y="52" width="52" height="96" rx="4" fill="#0F172A"/>
+                        
+                        <!-- Speech Bubble Orange Background -->
+                        <path d="M 82,62 L 135,62 C 141,62 145,66 145,72 L 145,115 C 145,121 141,125 135,125 L 125,125 L 135,140 L 115,125 L 82,125 C 76,125 72,121 72,115 L 72,72 C 72,66 76,62 82,62 Z" fill="#FF7A00"/>
+                        
+                        <!-- Crossed Wrench & Screwdriver inside Screen -->
+                        <path d="M 90,82 C 92,78 97,76 102,78 L 109,85 L 122,72 C 124,70 128,70 130,72 L 133,75 C 135,77 135,81 133,83 L 120,96 L 127,103 C 129,108 127,113 123,115 L 90,82 Z" fill="#FFFFFF"/>
+                        <path d="M 125,82 C 127,78 122,74 117,76 L 111,82 L 98,69 C 96,67 92,67 90,69 L 87,72 C 85,74 85,78 87,80 L 100,93 L 94,99 C 89,104 91,109 95,111 L 125,82 Z" fill="#FFFFFF" opacity="0.9"/>
+
+                        <!-- Speed lines (Orange left side) -->
+                        <rect x="42" y="70" width="16" height="6" rx="3" fill="#FF7A00"/>
+                        <rect x="48" y="86" width="14" height="6" rx="3" fill="#FF7A00"/>
+                        <rect x="42" y="102" width="18" height="6" rx="3" fill="#FF7A00"/>
+                        <rect x="48" y="118" width="12" height="6" rx="3" fill="#FF7A00"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Brand Title -->
+            <h1 class="text-3xl font-extrabold tracking-tight text-white flex items-center gap-1">
+                Movil<span class="text-brand-orange">Fix</span>
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping ml-1" title="Disponible Ahora"></span>
+            </h1>
+            <p class="text-xs font-semibold uppercase tracking-widest text-brand-accentBlue mt-1">
+                REPARACIÓN DE CELULARES
+            </p>
+            <p class="text-xs text-slate-400 mt-1 max-w-xs">
+                Servicio técnico profesional, cambio de pantallas, baterías, centros de carga y micro-soldadura.
+            </p>
+        </header>
+
+        <!-- QUICK ACTION BAR (Icon buttons) -->
+        <div class="grid grid-cols-3 gap-3 w-full">
+            <a href="tel:8333421366" id="quick-call" class="glass-card glass-card-interactive p-3 rounded-xl flex flex-col items-center justify-center text-slate-200 hover:text-white group">
+                <div class="w-10 h-10 rounded-full bg-blue-500/10 text-blue-400 group-hover:bg-blue-500 group-hover:text-white flex items-center justify-center transition-all mb-1">
+                    <i class="fa-solid fa-phone text-lg"></i>
+                </div>
+                <span class="text-[11px] font-semibold">Llamar</span>
+            </a>
+
+            <a href="https://wa.me/528333421366?text=Hola%20MovilFix,%20necesito%20información%20sobre%20una%20reparación" target="_blank" class="glass-card glass-card-interactive p-3 rounded-xl flex flex-col items-center justify-center text-slate-200 hover:text-white group">
+                <div class="w-10 h-10 rounded-full bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white flex items-center justify-center transition-all mb-1">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                </div>
+                <span class="text-[11px] font-semibold">WhatsApp</span>
+            </a>
+
+            <a href="https://maps.app.goo.gl/gz5ja1keB7qpdzYU7" target="_blank" rel="noopener noreferrer" class="glass-card glass-card-interactive p-3 rounded-xl flex flex-col items-center justify-center text-slate-200 hover:text-white group">
+                <div class="w-10 h-10 rounded-full bg-brand-orange/10 text-brand-orange group-hover:bg-brand-orange group-hover:text-white flex items-center justify-center transition-all mb-1">
+                    <i class="fa-solid fa-location-dot text-lg"></i>
+                </div>
+                <span class="text-[11px] font-semibold">Ubicación</span>
+            </a>
+        </div>
+
+        <!-- MAIN INTERACTIVE LINK BUTTONS -->
+        <div class="w-full space-y-3">
+
+            <!-- 1. LLAMADA DIRECTA / CONTACTO -->
+            <a href="tel:8333421366" 
+               class="w-full glass-card glass-card-interactive p-4 rounded-2xl flex items-center justify-between border-l-4 border-l-blue-500 group">
+                <div class="flex items-center space-x-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/20 border border-blue-500/40 text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-phone-flip text-xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-bold text-white text-base leading-tight group-hover:text-blue-400 transition-colors">LLAMAR AHORA</div>
+                        <div class="text-xs text-slate-300">833 342 1366 - Atención Directa</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-slate-400 group-hover:translate-x-1 group-hover:text-blue-400 transition-all"></i>
+            </a>
+
+            <!-- 2. WHATSAPP PRIMARY CTA -->
+            <a href="https://wa.me/528333421366?text=Hola%20MovilFix,%20quiero%20cotizar%20la%20reparación%20de%20mi%20celular" 
+               target="_blank" 
+               class="pulse-effect w-full glass-card p-4 rounded-2xl flex items-center justify-between border-l-4 border-l-emerald-500 hover:border-emerald-400 transition-all duration-300 group shadow-lg bg-emerald-950/20">
+                <div class="flex items-center space-x-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-bold text-white text-base leading-tight group-hover:text-emerald-400 transition-colors">WHATSAPP DIRECTO</div>
+                        <div class="text-xs text-slate-300">Mensaje rápido a nuestro taller</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-slate-400 group-hover:translate-x-1 group-hover:text-emerald-400 transition-all"></i>
+            </a>
+
+            <!-- 3. FACEBOOK -->
+            <a href="https://www.facebook.com/share/1FLaeDZXeA/" target="_blank" rel="noopener noreferrer"
+               class="w-full glass-card glass-card-interactive p-4 rounded-2xl flex items-center justify-between border-l-4 border-l-blue-600 group">
+                <div class="flex items-center space-x-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-blue-600/20 border border-blue-500/30 text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-facebook-f text-xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-bold text-white text-base leading-tight group-hover:text-blue-400 transition-colors">FACEBOOK</div>
+                        <div class="text-xs text-slate-400">Ver opiniones y trabajos entregados</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-slate-500 group-hover:translate-x-1 group-hover:text-blue-400 transition-all"></i>
+            </a>
+
+            <!-- 4. UBICACIÓN / MAPS -->
+            <a href="https://maps.app.goo.gl/gz5ja1keB7qpdzYU7" target="_blank" rel="noopener noreferrer" id="ubicacion"
+               class="w-full glass-card glass-card-interactive p-4 rounded-2xl flex items-center justify-between border-l-4 border-l-brand-orange group">
+                <div class="flex items-center space-x-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/20 border border-brand-orange/30 text-brand-orange flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-map-location-dot text-xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-bold text-white text-base leading-tight group-hover:text-brand-orange transition-colors">UBICACIÓN</div>
+                        <div class="text-xs text-slate-400">Cómo llegar al taller técnico</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-slate-500 group-hover:translate-x-1 group-hover:text-brand-orange transition-all"></i>
+            </a>
+
+        </div>
+
+        <!-- ENHANCED COTIZADOR RÁPIDO DE REPARACIÓN (OPTION 2) -->
+        <div class="w-full glass-card rounded-2xl p-4.5 border border-slate-700/60 shadow-xl">
+            <div class="flex items-center space-x-2.5 mb-3.5 pb-2.5 border-b border-slate-700/50">
+                <div class="w-9 h-9 rounded-xl bg-brand-orange/20 border border-brand-orange/40 text-brand-orange flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-calculator text-base"></i>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-white uppercase tracking-wider">Cotizador Rápido de Reparaciones</h2>
+                    <p class="text-[11px] text-slate-400">Completa los datos y recibe costo aproximado por WhatsApp</p>
+                </div>
+            </div>
+
+            <form id="quoteForm" onsubmit="sendInteractiveQuote(event)" class="space-y-3.5">
+                <!-- Select Brand -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">
+                        <i class="fa-solid fa-mobile-screen text-brand-orange mr-1"></i>Marca del Celular:
+                    </label>
+                    <select id="deviceBrand" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand-orange transition-colors">
+                        <option value="iPhone">Apple / iPhone</option>
+                        <option value="Samsung">Samsung</option>
+                        <option value="Xiaomi">Xiaomi / Redmi / POCO</option>
+                        <option value="Motorola">Motorola</option>
+                        <option value="OPPO">OPPO</option>
+                        <option value="ZTE">ZTE</option>
+                        <option value="Huawei">Huawei</option>
+                        <option value="Realme">Realme</option>
+                        <option value="Honor">Honor</option>
+                        <option value="Otra marca">Otra marca</option>
+                    </select>
+                </div>
+
+                <!-- Input Model -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">
+                        <i class="fa-solid fa-circle-info text-brand-accentBlue mr-1"></i>Modelo exacto del teléfono:
+                    </label>
+                    <input type="text" id="deviceModel" placeholder="Ej. iPhone 13, Galaxy S21, Redmi Note 11..." class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange transition-colors">
+                </div>
+
+                <!-- Select Repair Type / Symptom -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">
+                        <i class="fa-solid fa-screwdriver-wrench text-brand-orange mr-1"></i>Tipo de Reparación / Falla:
+                    </label>
+                    <select id="repairType" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand-orange transition-colors">
+                        <option value="Cambio de Pantalla / Display Roto">Pantalla / Display roto o sin imagen</option>
+                        <option value="Centro de Carga / No Carga">Centro de Carga / No detecta cargador</option>
+                        <option value="Cambio de Batería">Batería (Se descarga rápido / Inflada)</option>
+                        <option value="Tapa Trasera / Cristal Roto">Tapa trasera / Cristal roto</option>
+                        <option value="Cámara / Cristal de Cámara">Cámara / Cristal de cámara dañado</option>
+                        <option value="Bocina / Micrófono / Audio">Bocina / Micrófono (Sin audio o no te escuchan)</option>
+                        <option value="Desbloqueo / Cuenta / FRP / Software">Cuenta / FRP / Desbloqueo / Software</option>
+                        <option value="Mojado / Limpieza Interna">Equipo Mojado / Limpieza ultrasónica</option>
+                        <option value="Reparación de Control / Joystick">Reparación de Control / Joystick</option>
+                        <option value="Otro Servicio / Diagnóstico General">Otro / Diagnóstico General</option>
+                    </select>
+                </div>
+
+                <!-- Additional Comments -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">
+                        <i class="fa-regular fa-comment-dots text-slate-400 mr-1"></i>Detalles o comentarios adicionales:
+                    </label>
+                    <textarea id="deviceDetails" rows="2" placeholder="Ej. Se cayó al agua, parpadea la pantalla, etc..." class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange transition-colors resize-none"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-gradient-to-r from-brand-orange to-amber-500 hover:from-amber-500 hover:to-brand-orange text-slate-950 font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center space-x-2 transition-all shadow-md active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>ENVIAR COTIZACIÓN A WHATSAPP</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- ACTION BUTTON: GUARDAR CONTACTO -->
+        <div class="w-full">
+            <button onclick="downloadVCard()" class="w-full glass-card glass-card-interactive p-3.5 rounded-xl flex items-center justify-center space-x-2 text-xs font-bold text-slate-200 hover:text-white border-slate-700/80">
+                <i class="fa-solid fa-address-card text-brand-accentBlue text-base"></i>
+                <span>Guardar Contacto MovilFix en Celular</span>
+            </button>
+        </div>
+
+        <!-- SERVICES & GUARANTEE BADGES -->
+        <div class="w-full grid grid-cols-3 gap-2 text-center pt-2">
+            <div class="glass-card p-2.5 rounded-xl flex flex-col items-center">
+                <i class="fa-solid fa-bolt text-brand-orange text-base mb-1"></i>
+                <span class="text-[10px] font-bold text-slate-200">Express</span>
+                <span class="text-[9px] text-slate-400">Mismo día</span>
+            </div>
+            <div class="glass-card p-2.5 rounded-xl flex flex-col items-center">
+                <i class="fa-solid fa-shield-halved text-emerald-400 text-base mb-1"></i>
+                <span class="text-[10px] font-bold text-slate-200">Garantía</span>
+                <span class="text-[9px] text-slate-400">Por escrito</span>
+            </div>
+            <div class="glass-card p-2.5 rounded-xl flex flex-col items-center">
+                <i class="fa-solid fa-microchip text-brand-accentBlue text-base mb-1"></i>
+                <span class="text-[10px] font-bold text-slate-200">Piezas</span>
+                <span class="text-[9px] text-slate-400">Calidad A+</span>
+            </div>
+        </div>
+
+        <!-- ACCORDION INFO SECTION -->
+        <div class="w-full space-y-2">
+            <!-- Horario -->
+            <details class="glass-card rounded-xl text-xs group">
+                <summary class="p-3 font-semibold cursor-pointer flex justify-between items-center text-slate-300 group-open:text-brand-orange transition-colors">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-brand-orange"></i> Horario de Atención
+                    </span>
+                    <i class="fa-solid fa-chevron-down text-slate-500 group-open:rotate-180 transition-transform"></i>
+                </summary>
+                <div class="px-3 pb-3 text-slate-400 space-y-1 text-[11px] border-t border-slate-800/60 pt-2">
+                    <p class="flex justify-between"><span>Lunes a Viernes:</span> <strong class="text-slate-200">10:00 AM - 7:30 PM</strong></p>
+                    <p class="flex justify-between"><span>Sábados:</span> <strong class="text-slate-200">10:00 AM - 5:00 PM</strong></p>
+                    <p class="flex justify-between text-slate-500"><span>Domingos:</span> <span>Cerrado</span></p>
+                </div>
+            </details>
+
+            <!-- Ubicación Detalle -->
+            <details class="glass-card rounded-xl text-xs group">
+                <summary class="p-3 font-semibold cursor-pointer flex justify-between items-center text-slate-300 group-open:text-brand-accentBlue transition-colors">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-store text-brand-accentBlue"></i> Dirección del Taller
+                    </span>
+                    <i class="fa-solid fa-chevron-down text-slate-500 group-open:rotate-180 transition-transform"></i>
+                </summary>
+                <div class="px-3 pb-3 text-slate-400 text-[11px] border-t border-slate-800/60 pt-2 space-y-1">
+                    <p class="text-slate-200 font-medium">MovilFix Reparación de Celulares</p>
+                    <p class="text-slate-400">Presiona el botón de Ubicación para abrir el mapa directo</p>
+                </div>
+            </details>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full max-w-md text-center py-4 border-t border-slate-800/60 text-slate-500 text-[11px] flex flex-col items-center gap-1">
+        <p>© MovilFix - Soluciones Tecnológicas</p>
+        <p class="text-[10px] text-slate-600">Tarjeta Digital Interactiva</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Send Interactive Quote via WhatsApp
+        function sendInteractiveQuote(event) {
+            event.preventDefault();
+            const brand = document.getElementById('deviceBrand').value;
+            const model = document.getElementById('deviceModel').value.trim();
+            const repair = document.getElementById('repairType').value;
+            const details = document.getElementById('deviceDetails').value.trim();
+
+            let text = `Hola MovilFix, quisiera cotizar la reparación de un equipo:\n\n`;
+            text += `📱 *Marca:* ${brand}\n`;
+            if (model) {
+                text += `📲 *Modelo:* ${model}\n`;
+            }
+            text += `🛠️ *Falla / Reparación:* ${repair}\n`;
+            if (details) {
+                text += `📝 *Detalles:* ${details}\n`;
+            }
+            text += `\n¿Me pueden proporcionar costo estimado y tiempo de reparación? Muchas gracias.`;
+
+            const encodedText = encodeURIComponent(text);
+            const whatsappUrl = `https://wa.me/528333421366?text=${encodedText}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Generate & Download VCard (.vcf file)
+        function downloadVCard() {
+            const vcardData = 
+`BEGIN:VCARD
+VERSION:3.0
+FN:MovilFix Reparación de Celulares
+ORG:MovilFix
+TITLE:Servicio Técnico Profesional
+TEL;TYPE=CELL,VOICE:+528333421366
+NOTE:Reparación de Celulares, Pantallas, Baterías, Centros de Carga.
+URL:${window.location.href}
+END:VCARD`;
+
+            const blob = new Blob([vcardData], { type: 'text/vcard;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute('download', 'MovilFix_Contacto.vcf');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
